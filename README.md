@@ -1,28 +1,21 @@
 # 🦷 OdontoAsociados Online
 
-\<p align="center">
-&#x20; \<strong>Gestión odontológica fácil, organizada y eficiente.\</strong>
-\</p>
+### Gestión odontológica fácil, organizada y eficiente.
 
-\<p align="center">
-&#x20; Aplicación web para la gestión integral de consultorios odontológicos.
-\</p>
+Aplicación web para la gestión integral de consultorios odontológicos.
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Estado-En%20desarrollo-1677C8?style=for-the-badge](https://img.shields.io/badge/Estado-En%20desarrollo-1677C8?style=for-the-badge)" alt="Estado del proyecto">
-&#x20; \<img src="[https://img.shields.io/badge/SENA-Tecnólogo%20ADSO-005A9C?style=for-the-badge](https://img.shields.io/badge/SENA-Tecnólogo%20ADSO-005A9C?style=for-the-badge)" alt="Proyecto SENA">
-&#x20; \<img src="[https://img.shields.io/badge/PMV-3%20módulos-2E8B57?style=for-the-badge](https://img.shields.io/badge/PMV-3%20módulos-2E8B57?style=for-the-badge)" alt="Alcance PMV">
-\</p>
+![Estado](https://img.shields.io/badge/Estado-En%20desarrollo-1677C8?style=for-the-badge)
+![SENA](https://img.shields.io/badge/SENA-Tecnólogo%20ADSO-005A9C?style=for-the-badge)
+![PMV](https://img.shields.io/badge/PMV-3%20módulos-2E8B57?style=for-the-badge)
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/Natsumychan/odontoasociados-online](https://github.com/Natsumychan/odontoasociados-online)">📂 Repositorio del proyecto\</a>
-\</p>
+📂 [Repositorio del proyecto en GitHub](https://github.com/Natsumychan/odontoasociados-online)
 
 ---
 
 ## 📑 Tabla de contenido
 
 - [🦷 OdontoAsociados Online](#-odontoasociados-online)
+    - [Gestión odontológica fácil, organizada y eficiente.](#gestión-odontológica-fácil-organizada-y-eficiente)
   - [📑 Tabla de contenido](#-tabla-de-contenido)
   - [📝 Descripción](#-descripción)
   - [🎯 Objetivo](#-objetivo)
@@ -46,7 +39,7 @@
   - [🔐 Seguridad](#-seguridad)
   - [🧪 Pruebas](#-pruebas)
     - [Herramienta de pruebas](#herramienta-de-pruebas)
-    - [📸 Evidencias visuales](#-evidencias-visuales)
+  - [📸 Evidencias visuales](#-evidencias-visuales)
   - [📊 Estado del proyecto](#-estado-del-proyecto)
   - [👩‍💻 Autoría](#-autoría)
     - [🔗 Repositorio](#-repositorio)
@@ -67,36 +60,20 @@ Desarrollar una solución web que permita centralizar y organizar los procesos a
 
 El producto mínimo viable contempla tres módulos principales:
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td align="center" width="33%">
-&#x20;     \<h3>👤\</h3>
-&#x20;     \<strong>Gestión de pacientes\</strong>
-&#x20;     \<p>Registro, consulta y administración de la información de los pacientes.\</p>
-&#x20;   \</td>
-&#x20;   \<td align="center" width="33%">
-&#x20;     \<h3>📅\</h3>
-&#x20;     \<strong>Gestión de citas\</strong>
-&#x20;     \<p>Programación y consulta de citas odontológicas.\</p>
-&#x20;   \</td>
-&#x20;   \<td align="center" width="33%">
-&#x20;     \<h3>🦷\</h3>
-&#x20;     \<strong>Tratamientos e historias clínicas\</strong>
-&#x20;     \<p>Organización de tratamientos y registros clínicos.\</p>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+| 👤 Gestión de pacientes | 📅 Gestión de citas | 🦷 Tratamientos e historias clínicas |
+|---|---|---|
+| Registro, consulta y administración de la información de los pacientes. | Programación y consulta de citas odontológicas. | Organización de tratamientos y registros clínicos. |
 
 > **Nota:** El módulo de facturación no forma parte del alcance del PMV actual.
 
 ## 👥 Roles del sistema
 
-| Rol               | Responsabilidad general                           |
-| ----------------- | ------------------------------------------------- |
-| 🛡️ Administrador | Administración de usuarios y control de accesos.  |
-| 🩺 Odontólogo     | Gestión de tratamientos y registros clínicos.     |
-| 🗓️ Recepcionista | Apoyo en la administración de pacientes y citas.  |
-| 👤 Paciente       | Consulta de su información, citas y tratamientos. |
+| Rol | Responsabilidad general |
+|---|---|
+| 🛡️ Administrador | Administración de usuarios y control de accesos. |
+| 🩺 Odontólogo | Gestión de tratamientos y registros clínicos. |
+| 🗓️ Recepcionista | Apoyo en la administración de pacientes y citas. |
+| 👤 Paciente | Consulta de su información, citas y tratamientos. |
 
 Los permisos de acceso se diferencian según las responsabilidades de cada rol.
 
@@ -104,24 +81,20 @@ Los permisos de acceso se diferencian según las responsabilidades de cada rol.
 
 ### Frontend
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" alt="React">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=323330](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=323330)" alt="JavaScript">
-&#x20; \<img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" alt="Vite">
-&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS">
-\</p>
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=323330)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
 - React Router DOM.
 - Lucide.
 
 ### Backend
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)" alt="Java 21">
-&#x20; \<img src="[https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)" alt="Spring Boot">
-&#x20; \<img src="[https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge\&logo=springsecurity\&logoColor=white)" alt="Spring Security">
-&#x20; \<img src="[https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge\&logo=apachemaven\&logoColor=white)" alt="Maven">
-\</p>
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 
 - Java 21.
 - Spring Boot 3.5.7.
@@ -132,9 +105,7 @@ Los permisos de acceso se diferencian según las responsabilidades de cada rol.
 
 ### Base de datos
 
-\<p>
-&#x20; \<img src="[https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" alt="MySQL">
-\</p>
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
 ## 🏗️ Arquitectura del proyecto
 
@@ -150,12 +121,12 @@ flowchart TD
 
 ### Componentes
 
-| Componente               | Tecnología            | Función                                            |
-| ------------------------ | --------------------- | -------------------------------------------------- |
-| Interfaz de usuario      | React                 | Presentación e interacción con el sistema.         |
-| Servidor de aplicaciones | Spring Boot           | Procesamiento de solicitudes y lógica del negocio. |
-| Seguridad                | Spring Security y JWT | Autenticación y control de acceso.                 |
-| Persistencia             | MySQL                 | Almacenamiento de la información.                  |
+| Componente | Tecnología | Función |
+|---|---|---|
+| 💻 Interfaz de usuario | React | Presentación e interacción con el sistema. |
+| ⚙️ Servidor de aplicaciones | Spring Boot | Procesamiento de solicitudes y lógica del negocio. |
+| 🔐 Seguridad | Spring Security y JWT | Autenticación y control de acceso. |
+| 🗄️ Persistencia | MySQL | Almacenamiento de la información. |
 
 ## 📁 Estructura del repositorio
 
@@ -233,13 +204,13 @@ JWT_EXPIRATION=3600000
 
 **Descripción de las variables:**
 
-| Variable         | Descripción                                                           |
-| ---------------- | --------------------------------------------------------------------- |
-| `DB_URL`         | Dirección de conexión al servidor MySQL y nombre de la base de datos. |
-| `DB_USERNAME`    | Usuario configurado en MySQL.                                         |
-| `DB_PASSWORD`    | Contraseña del usuario de MySQL.                                      |
-| `JWT_SECRET`     | Clave secreta para firmar los tokens JWT.                             |
-| `JWT_EXPIRATION` | Tiempo de expiración del token, expresado en milisegundos.            |
+| Variable | Descripción |
+|---|---|
+| `DB_URL` | Dirección de conexión al servidor MySQL y nombre de la base de datos. |
+| `DB_USERNAME` | Usuario configurado en MySQL. |
+| `DB_PASSWORD` | Contraseña del usuario de MySQL. |
+| `JWT_SECRET` | Clave secreta para firmar los tokens JWT. |
+| `JWT_EXPIRATION` | Tiempo de expiración del token, expresado en milisegundos. |
 
 Consideraciones:
 
@@ -248,7 +219,7 @@ Consideraciones:
 - `JWT_EXPIRATION=3600000` establece una duración de una hora para los tokens.
 - Los valores del ejemplo deben reemplazarse por los correspondientes al entorno de ejecución.
 
-\<blockquote>   🔒 \*\*Importante:\*\* El archivo \`.env\` contiene información sensible y no debe publicarse en GitHub. El archivo \`.env.example\` sí debe incluirse en el repositorio, ya que contiene nombres de variables y valores de referencia, sin credenciales reales. \</blockquote>
+> 🔒 **Importante:** El archivo `.env` contiene información sensible y no debe publicarse en GitHub. El archivo `.env.example` sí debe incluirse en el repositorio, ya que contiene nombres de variables y valores de referencia, sin credenciales reales.
 
 ### 4. Configuración de application.properties
 
@@ -325,22 +296,33 @@ Entre las verificaciones realizadas se encuentran:
 
 ### Herramienta de pruebas
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge\&logo=postman\&logoColor=white)" alt="Postman"> \</p>
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 
-### 📸 Evidencias visuales
+## 📸 Evidencias visuales
 
 En esta sección se podrán incorporar capturas reales de los prototipos, interfaces implementadas y pruebas de API.
 
 > Las imágenes deben corresponder a evidencias reales del proyecto y no a ilustraciones de referencia.
 
-\<!-- Cuando se agreguen las capturas, pueden organizarse así:  ### Prototipos de interfaz ![Prototipos de OdontoAsociados Online]\(ruta/a/prototipos.png)  ### Interfaces implementadas ![Interfaz del sistema]\(ruta/a/interfaz.png)  ### Pruebas de API ![Pruebas de API en Postman]\(ruta/a/pruebas-postman.png) -->
+Cuando las capturas estén guardadas en el repositorio, pueden agregarse de esta manera:
+
+**Prototipos de interfaz**
+
+![Prototipos de OdontoAsociados Online](docs/images/prototipos.png)
+
+**Interfaces implementadas**
+
+![Interfaz del sistema](docs/images/interfaz.png)
+
+**Pruebas de API**
+
+![Pruebas de API en Postman](docs/images/pruebas-postman.png)
+
+*Nota: las rutas anteriores son ejemplos. Deben reemplazarse por las ubicaciones reales de las imágenes cuando se incorporen al repositorio.*
 
 ## 📊 Estado del proyecto
 
-\<details>
-&#x20; \<summary>Ver información sobre el avance del proyecto\</summary>
-
-**Estado:** En desarrollo.
+![Desarrollo](https://img.shields.io/badge/Proyecto-En%20desarrollo-1677C8?style=flat-square)
 
 El proyecto se desarrolla como parte de la etapa productiva del programa Tecnólogo en Análisis y Desarrollo de Software del SENA.
 
@@ -352,8 +334,6 @@ El alcance actual corresponde a los tres módulos definidos para el producto mí
 
 La documentación y las evidencias se actualizan conforme avanza la implementación.
 
-\</details>
-
 ## 👩‍💻 Autoría
 
 Proyecto desarrollado como parte del programa:
@@ -364,13 +344,11 @@ Proyecto desarrollado como parte del programa:
 
 ### 🔗 Repositorio
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/Natsumychan/odontoasociados-online](https://github.com/Natsumychan/odontoasociados-online)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-OdontoAsociados--Online-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-OdontoAsociados--Online-181717?style=for-the-badge\&logo=github)" alt="Repositorio GitHub">
-&#x20; \</a>
-\</p>
+[![GitHub](https://img.shields.io/badge/GitHub-OdontoAsociados--Online-181717?style=for-the-badge&logo=github)](https://github.com/Natsumychan/odontoasociados-online)
 
-\<p align="center">
-&#x20; \<strong>🦷 OdontoAsociados Online\</strong>\<br>
-&#x20; \<em>Tu consultorio, en buenas manos.\</em>
-\</p>
+---
+
+<p align="center">
+  🦷 **OdontoAsociados Online**
+  *Tu consultorio, en buenas manos.*
+</p>
