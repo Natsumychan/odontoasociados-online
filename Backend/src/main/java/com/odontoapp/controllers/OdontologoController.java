@@ -2,8 +2,12 @@ package com.odontoapp.controllers;
 
 import com.odontoapp.dto.user.*;
 import com.odontoapp.services.OdontologoService;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.*;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,49 +15,100 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/odontologos")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 public class OdontologoController {
 
     private final OdontologoService odontologoService;
 
-    /**
-     * Crear odontólogo vinculando a un usuario existente
-     * POST /api/odontologos/link
-     */
+    // ---------------------------------------------------------
+    // CREAR ODONTÓLOGO VINCULANDO UN USUARIO EXISTENTE
+    // ---------------------------------------------------------
+
     @PostMapping("/link")
-    public ResponseEntity<OdontologoDTO> crearVinculado(@RequestBody CreateOdontologoLinkUserRequest request) {
-        OdontologoDTO created = odontologoService.crearOdontologoVinculado(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
+    public ResponseEntity<OdontologoDTO> crearVinculado(
+            @RequestBody CreateOdontologoLinkUserRequest request) {
+
+        OdontologoDTO created =
+                odontologoService.crearOdontologoVinculado(request);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(created);
     }
 
-    /**
-     * Crear médico junto a la cuenta de usuario (crea usuario + medico)
-     * POST /api/medicos
-     */
+    // ---------------------------------------------------------
+    // CREAR ODONTÓLOGO CON UNA CUENTA NUEVA
+    // ---------------------------------------------------------
+
     @PostMapping
-    public ResponseEntity<OdontologoDTO> crearConUsuario(@RequestBody CreateOdontologoRequest request) {
-        OdontologoDTO created = odontologoService.crearOdontologoConUsuario(request.getUsuario(), request.getOdontologo());
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
+    public ResponseEntity<OdontologoDTO> crearConUsuario(
+            @RequestBody CreateOdontologoRequest request) {
+
+        OdontologoDTO created =
+                odontologoService.crearOdontologoConUsuario(
+                        request.getUsuario(),
+                        request.getOdontologo()
+                );
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(created);
     }
+
+    // ---------------------------------------------------------
+    // CONSULTAR ODONTÓLOGO POR ID
+    // ---------------------------------------------------------
 
     @GetMapping("/{id}")
-    public ResponseEntity<OdontologoDTO> obtener(@PathVariable Integer id) {
-        return ResponseEntity.ok(odontologoService.obtenerPorId(id));
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
+    public ResponseEntity<OdontologoDTO> obtener(
+            @PathVariable Integer id) {
+
+        return ResponseEntity.ok(
+                odontologoService.obtenerPorId(id)
+        );
     }
+
+    // ---------------------------------------------------------
+    // LISTAR ODONTÓLOGOS
+    // ---------------------------------------------------------
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
     public ResponseEntity<List<OdontologoDTO>> listar() {
-        return ResponseEntity.ok(odontologoService.listarTodos());
+
+        return ResponseEntity.ok(
+                odontologoService.listarTodos()
+        );
     }
+
+    // ---------------------------------------------------------
+    // ACTUALIZAR ODONTÓLOGO
+    // ---------------------------------------------------------
 
     @PutMapping("/{id}")
-    public ResponseEntity<OdontologoDTO> actualizar(@PathVariable Integer id, @RequestBody OdontologoDTO dto) {
-        return ResponseEntity.ok(odontologoService.actualizar(id, dto));
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
+    public ResponseEntity<OdontologoDTO> actualizar(
+            @PathVariable Integer id,
+            @RequestBody OdontologoDTO dto) {
+
+        return ResponseEntity.ok(
+                odontologoService.actualizar(id, dto)
+        );
     }
 
+    // ---------------------------------------------------------
+    // DAR DE BAJA A UN ODONTÓLOGO
+    // ---------------------------------------------------------
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+    @PreAuthorize("hasAuthority('ROLE_administrador')")
+    public ResponseEntity<Void> eliminar(
+            @PathVariable Integer id) {
+
         odontologoService.eliminar(id);
+
         return ResponseEntity.noContent().build();
     }
 }

@@ -3,50 +3,90 @@ package com.odontoapp.controllers;
 import com.odontoapp.dto.auth.*;
 import com.odontoapp.entity.Usuario;
 import com.odontoapp.repositories.UsuarioRepository;
-
 import com.odontoapp.security.JwtService;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("api/auth")
-@CrossOrigin(origins = "*")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
 
     private final UsuarioRepository usuarioRepo;
     private final PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private JwtService jwtService;
+    private final JwtService jwtService;
 
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest request) {
 
-        Usuario user = usuarioRepo.findByDocumento(request.getDocumento())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
-        System.out.println("NOMBRES: " + user.getNombres());
-        System.out.println("APELLIDOS: " + user.getApellidos());
+        // 1. Validar que se hayan enviado las credenciales.
+        if (request == null
+                || request.getDocumento() == null
+                || request.getDocumento().isBlank()
+                || request.getPassword() == null
+                || request.getPassword().isBlank()) {
 
-        // 🔐 Validar contraseña encriptada
-        if (!passwordEncoder.matches(request.getPassword(), user.getClave())) {
-            throw new RuntimeException("Contraseña incorrecta");
+            throw new BadCredentialsException(
+                    "Documento o contraseña incorrectos"
+            );
         }
 
-        String token = jwtService.generateToken(
-                user.getDocumento(),
-                user.getRol().name()
+        // 2. Buscar usuario por documento.
+        Usuario user = usuarioRepo.findByDocumento(
+                request.getDocumento().trim()
+        ).orElseThrow(() ->
+                new BadCredentialsException(
+                        "Documento o contraseña incorrectos"
+                )
         );
 
-        // Retornamos un login
+        // 3. Impedir el acceso a usuarios inactivos.
+        if (!Boolean.TRUE.equals(user.getEstado())) {
+            throw new DisabledException(
+                    "La cuenta se encuentra inactiva"
+            );
+        }
+
+        // 4. Verificar contraseña mediante BCrypt.
+        if (!passwordEncoder.matches(
+                request.getPassword(),
+                user.getClave())) {
+
+            throw new BadCredentialsException(
+                    "Documento o contraseña incorrectos"
+            );
+        }
+
+        // 5. Obtener el rol mediante UsuarioRol.
+        String nombreRol = user.getUsuarioRol() != null
+                && user.getUsuarioRol().getRol() != null
+                ? user.getUsuarioRol().getRol().getNombre()
+                : null;
+
+        if (nombreRol == null || nombreRol.isBlank()) {
+            throw new AuthenticationServiceException(
+                    "El usuario no tiene un rol asignado"
+            );
+        }
+
+        // 6. Generar JWT.
+        String token = jwtService.generateToken(
+                user.getDocumento(),
+                nombreRol
+        );
+
+        // 7. Devolver respuesta al frontend.
         return new LoginResponse(
                 token,
-                user.getRol().name(),
+                nombreRol,
                 user.getNombres(),
                 user.getIdUsuario()
         );
-
     }
 }

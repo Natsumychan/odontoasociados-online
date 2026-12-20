@@ -40,6 +40,10 @@ public class Cita {
     @Column(name = "motivo", columnDefinition = "TEXT")
     private String motivo;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario_registro")
+    private Usuario usuarioRegistro;
+
     // Relación con tratamientos (tabla de unión citas_tratamientos)
     @ManyToMany
     @JoinTable(

@@ -1,12 +1,26 @@
+
 package com.odontoapp.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
+
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "usuarios")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Table(
+        name = "usuarios",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_usuarios_documento",
+                        columnNames = "documento"
+                )
+        }
+)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Usuario {
 
     @Id
@@ -14,38 +28,40 @@ public class Usuario {
     @Column(name = "id_usuario")
     private Integer idUsuario;
 
-    @Column(name = "nombre_usuario", nullable = false, unique = true)
+    // Se permiten nombres de usuario repetidos.
+    @Column(name = "nombre_usuario", nullable = false, length = 100)
     private String nombreUsuario;
 
-    @Column(name = "clave", nullable = false)
-    private String clave; // almacenar hashed (BCrypt)
+    // Debe almacenarse siempre el hash BCrypt, nunca la contraseña original.
+    @Column(name = "clave", nullable = false, length = 255)
+    private String clave;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "rol", nullable = false)
-    private Rol rol;
-
-    @Column(name = "nombres", nullable = false)
+    @Column(name = "nombres", nullable = false, length = 100)
     private String nombres;
 
-    @Column(name = "apellidos", nullable = false)
+    @Column(name = "apellidos", nullable = false, length = 100)
     private String apellidos;
 
-    @Column(name = "documento", nullable = false)
+    @Column(name = "documento", nullable = false, length = 30)
     private String documento;
 
-    @Column(name = "correo", nullable = false)
+    // No es único: varios usuarios pueden compartir correo.
+    @Column(name = "correo", nullable = false, length = 150)
     private String correo;
 
-    @Column(name = "telefono", nullable = false)
+    @Column(name = "telefono", nullable = false, length = 20)
     private String telefono;
 
     @Column(name = "fecha_registro", nullable = false)
-    private LocalDate fechaRegistro;
+    private LocalDateTime fechaRegistro;
 
-    // Relaciones opcionales
-    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = true)
-    private Paciente paciente;
+    @Column(name = "estado", nullable = false)
+    @Builder.Default
+    private Boolean estado = true;
 
-    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = true)
-    private Odontologo odontologo;
+    @OneToOne(
+            mappedBy = "usuario",
+            fetch = FetchType.LAZY
+    )
+    private UsuarioRol usuarioRol;
 }

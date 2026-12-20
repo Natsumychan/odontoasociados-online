@@ -21,8 +21,9 @@ public class Recepcionista {
     private Usuario usuario;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "turno", nullable = false)
     private Turno turno;
 
-    @Column(name = "oficina")
+    @Column(name = "oficina", nullable = false)
     private String oficina;
 }
