@@ -308,15 +308,20 @@ Cuando las capturas estén guardadas en el repositorio, pueden agregarse de esta
 
 **Prototipos de interfaz**
 
-![Prototipos de OdontoAsociados Online](docs/images/prototipos.png)
+![Prototipos de OdontoAsociados Online](docs/images/mi_perfil.png)
+![Prototipos de OdontoAsociados Online](docs/images/inicio_agendar_cita_fecha.png)
+![Prototipos de OdontoAsociados Online](docs/images/inicio_agendar_cita_hora.png)
+![Prototipos de OdontoAsociados Online](docs/images/inicio_agendar_cita_hora_confirmada.png)
 
 **Interfaces implementadas**
 
-![Interfaz del sistema](docs/images/interfaz.png)
+![Interfaz del sistema](docs/images/hero.png)
+![Interfaz del sistema](docs/images/login.png)
+![Interfaz del sistema](docs/images/footer.png)
 
 **Pruebas de API**
 
-![Pruebas de API en Postman](docs/images/pruebas-postman.png)
+![Pruebas de API en Postman](docs/images/postman_test.png)
 
 *Nota: las rutas anteriores son ejemplos. Deben reemplazarse por las ubicaciones reales de las imágenes cuando se incorporen al repositorio.*
 
